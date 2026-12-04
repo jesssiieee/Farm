@@ -25,3 +25,16 @@ open dist/Farm.app
 ## 사용량 데이터
 
 Farm은 기본적으로 `~/.codex/sessions`와 `~/.codex/archived_sessions`의 로컬 세션 기록을 읽습니다. 실행 환경에 `CODEX_HOME`이 설정되어 있으면 그 경로를 사용합니다. 기록은 5초마다 확인하고, Mac의 현지 시간대로 토큰을 날짜별로 합산합니다. 앱은 사용량을 외부로 전송하지 않습니다.
+
+## Windows에서 실행
+
+Windows 10 이상에서 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)를 설치한 뒤 PowerShell에서 실행하세요.
+
+```powershell
+git clone https://github.com/jesssiieee/Farm.git
+cd Farm
+dotnet publish Windows/Farm.csproj -c Release -r win-x64 --self-contained true
+.\Windows\bin\Release\net10.0-windows\win-x64\publish\Farm.exe
+```
+
+Windows용은 작업 표시줄 오른쪽의 시스템 트레이에서 새싹을 클릭해 엽니다. 새싹이 보이지 않으면 숨겨진 아이콘 메뉴를 확인하세요. 우클릭 메뉴나 창의 **Farm 종료**에서 종료할 수 있습니다. Windows 사용자 폴더의 `.codex` 기록을 사용하며, `CODEX_HOME`이 설정되어 있으면 해당 경로를 사용합니다.
